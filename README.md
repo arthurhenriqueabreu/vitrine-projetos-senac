@@ -7,7 +7,7 @@ Trabalho de recuperação de Full Stack e Engenharia de Software — Faculdade S
 A aplicação organiza e divulga projetos acadêmicos por edição, área e instituição. Visitantes consultam os trabalhos publicados; administradores gerenciam os cadastros e editores gerenciam os trabalhos.
 
 ## Instalação
-Requisitos: PHP 8.1+, extensão pdo_mysql e fileinfo, MySQL 8, Apache ou servidor PHP local. A interface utiliza Bootstrap 5 por CDN e CSS próprio.
+Requisitos: PHP 8.1+, extensão pdo_mysql, GD com WebP e fileinfo, MySQL 8, Apache ou servidor PHP local. A interface utiliza Bootstrap 5 por CDN e CSS próprio.
 
 1. Importe `database/schema.sql` e `database/seed.sql` no MySQL (por exemplo, phpMyAdmin). A base é independente: `vitrine_recuperacao`.
 2. Configure as variáveis `DB_DSN`, `DB_USER`, `DB_PASS` se diferentes do padrão local XAMPP (`root`, sem senha). Não utilize esse padrão em produção.
@@ -20,3 +20,6 @@ Requisitos: PHP 8.1+, extensão pdo_mysql e fileinfo, MySQL 8, Apache ou servido
 
 ## Implantação
 Configurar HTTPS, credenciais restritas, PHP com erros ocultos, backup periódico do MySQL e storage, restaurar em ambiente de teste. A implantação no servidor do Senac depende de acesso e autorização da instituição.
+
+## Integração contínua
+O GitHub Actions está configurado para executar lint PHP, testes unitários, inicialização do MySQL e testes HTTP de CA01 a CA11, CSRF e permissões. Consulte a aba Actions para confirmar o resultado. CA12 e os testes visuais permanecem pendentes. As credenciais do workflow são exclusivamente de um banco descartável de testes.
