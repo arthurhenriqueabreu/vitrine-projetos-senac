@@ -39,5 +39,10 @@ jobs:
           pip install playwright
           python3 -m playwright install --with-deps chromium firefox webkit
           python3 tests/browser.py
+          python3 tests/quality.py
+          mysqldump -h 127.0.0.1 -uroot -ptest_password --single-transaction --no-tablespaces vitrine_recuperacao > /tmp/backup.sql
+          mysql -h 127.0.0.1 -uroot -ptest_password -e 'CREATE DATABASE vitrine_restore'
+          mysql -h 127.0.0.1 -uroot -ptest_password vitrine_restore < /tmp/backup.sql
+          test "$(mysql -h 127.0.0.1 -uroot -ptest_password -N -e 'SELECT COUNT(*) FROM vitrine_restore.trabalhos')" = "$(mysql -h 127.0.0.1 -uroot -ptest_password -N -e 'SELECT COUNT(*) FROM vitrine_recuperacao.trabalhos')"
       - if: failure()
         run: cat /tmp/php-server.log || true
