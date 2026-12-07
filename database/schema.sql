@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS vitrine_recuperacao CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE vitrine_recuperacao;
+CREATE TABLE usuarios(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(120) NOT NULL,email VARCHAR(190) UNIQUE NOT NULL,senha VARCHAR(255) NOT NULL,perfil ENUM('admin','editor') NOT NULL);
+CREATE TABLE edicoes(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(120) NOT NULL,ano SMALLINT NOT NULL);
+CREATE TABLE areas(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(120) NOT NULL UNIQUE);
+CREATE TABLE subareas(id INT AUTO_INCREMENT PRIMARY KEY,area_id INT NOT NULL,nome VARCHAR(120) NOT NULL,FOREIGN KEY(area_id) REFERENCES areas(id));
+CREATE TABLE instituicoes(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(180) NOT NULL,localizacao VARCHAR(180));
+CREATE TABLE autores(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(180) NOT NULL);
+CREATE TABLE orientadores(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(180) NOT NULL);
+CREATE TABLE trabalhos(id INT AUTO_INCREMENT PRIMARY KEY,titulo VARCHAR(200) NOT NULL,resumo TEXT NOT NULL,curso VARCHAR(150) NOT NULL,uc VARCHAR(150) NOT NULL,area_id INT NOT NULL,subarea_id INT NULL,instituicao_id INT NOT NULL,edicao_id INT NOT NULL,responsavel_id INT NOT NULL,status ENUM('rascunho','publicado','arquivado') NOT NULL DEFAULT 'rascunho',destaque BOOLEAN NOT NULL DEFAULT FALSE,FOREIGN KEY(area_id) REFERENCES areas(id),FOREIGN KEY(subarea_id) REFERENCES subareas(id),FOREIGN KEY(instituicao_id) REFERENCES instituicoes(id),FOREIGN KEY(edicao_id) REFERENCES edicoes(id),FOREIGN KEY(responsavel_id) REFERENCES orientadores(id));
+CREATE TABLE trabalho_autores(trabalho_id INT,autor_id INT,PRIMARY KEY(trabalho_id,autor_id),FOREIGN KEY(trabalho_id) REFERENCES trabalhos(id) ON DELETE CASCADE,FOREIGN KEY(autor_id) REFERENCES autores(id));
+CREATE TABLE trabalho_orientadores(trabalho_id INT,orientador_id INT,PRIMARY KEY(trabalho_id,orientador_id),FOREIGN KEY(trabalho_id) REFERENCES trabalhos(id) ON DELETE CASCADE,FOREIGN KEY(orientador_id) REFERENCES orientadores(id));
+CREATE TABLE palavras_chave(id INT AUTO_INCREMENT PRIMARY KEY,nome VARCHAR(100) UNIQUE NOT NULL);
+CREATE TABLE trabalho_palavras(trabalho_id INT,palavra_id INT,PRIMARY KEY(trabalho_id,palavra_id),FOREIGN KEY(trabalho_id) REFERENCES trabalhos(id) ON DELETE CASCADE,FOREIGN KEY(palavra_id) REFERENCES palavras_chave(id));
+CREATE TABLE arquivos(id INT AUTO_INCREMENT PRIMARY KEY,trabalho_id INT NOT NULL,tipo ENUM('imagem','pdf','video','link') NOT NULL,titulo VARCHAR(150) NOT NULL,local VARCHAR(500) NOT NULL,FOREIGN KEY(trabalho_id) REFERENCES trabalhos(id) ON DELETE CASCADE);
