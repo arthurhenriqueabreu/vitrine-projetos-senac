@@ -36,5 +36,8 @@ jobs:
           php -S 127.0.0.1:8000 -t public > /tmp/php-server.log 2>&1 &
           sleep 2
           python3 tests/integration.py
+          pip install playwright
+          python3 -m playwright install --with-deps chromium firefox webkit
+          python3 tests/browser.py
       - if: failure()
         run: cat /tmp/php-server.log || true
